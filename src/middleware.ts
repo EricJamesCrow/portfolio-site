@@ -6,16 +6,21 @@ export default withAuth(
         
         if(req.nextUrl.pathname.startsWith('/admin') && req.nextauth.token?.role!=="ADMIN")
         return NextResponse.rewrite(new URL("/login?message=You are not authorized to access this page", req.url))
+
+        // Only an admin may add or change projects, or upload files.
+        if(req.nextUrl.pathname.startsWith('/api') && !["GET", "HEAD"].includes(req.method) && req.nextauth.token?.role!=="ADMIN")
+        return NextResponse.json({ error: "Not authorized" }, { status: 403 })
         
     },
     {
         callbacks:{
-            authorized:({token})=> !!token,
+            // API calls get a 403 above instead of a redirect to the login page.
+            authorized:({token, req})=> !!token || req.nextUrl.pathname.startsWith('/api'),
         }
     }
 )
 
 
 export const config = { 
-    matcher: ["/admin/:path*"]
+    matcher: ["/admin/:path*", "/api/project", "/api/upload"]
  }

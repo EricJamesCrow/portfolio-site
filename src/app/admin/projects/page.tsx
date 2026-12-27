@@ -4,7 +4,7 @@ import DataTable from "@/components/admin/DataTable";
 import EditProject from "@/components/admin/projects/editproject";
 import AddProject from "@/components/admin/projects/addproject";
 import {useDisclosure} from "@nextui-org/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 //redux
 import { useSelector } from 'react-redux'
 // hooks
@@ -13,7 +13,10 @@ import { useProjects } from '@/hooks/useProjects'
 const Projects: NextPage = () => {
     const { fetchProjects } = useProjects();
     const projects = useSelector((state: any) => state.projects.projects);
-    if (projects.length === 0) fetchProjects();
+    useEffect(() => {
+        if (projects.length === 0) fetchProjects();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
     const {isOpen, onOpen, onOpenChange} = useDisclosure();
     const [selectedProject, setSelectedProject] = useState<string>("");
 

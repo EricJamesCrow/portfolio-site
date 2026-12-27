@@ -1,0 +1,100 @@
+[
+    {
+        "id": 71,
+        "name": "Inventory Management System",
+        "description": "Java-based inventory management system for a small manufacturing organization, showcasing object-oriented design principles, user interface development, and basic exception handling.",
+        "url": "https://github.com/EricJamesCrow/Inventory-Management-System-University-Project",
+        "type": "Personal",
+        "tech": [
+            "Java"
+        ],
+        "status": "Completed",
+        "image": "https://crowdevelopment.s3.amazonaws.com/inventoryManagementDemo.gif",
+        "createdAt": "2023-09-04T19:16:34.016Z"
+    },
+    {
+        "id": 73,
+        "name": "Appointment Scheduling System",
+        "description": "Java application managing customer records and appointments for a global consulting firm. Features scheduling, multi-language support, and reporting. Built with JavaFX and MySQL.",
+        "url": "https://github.com/EricJamesCrow/Appointment-Scheduling-System-University-Project",
+        "type": "Personal",
+        "tech": [
+            "Java",
+            "MySQL"
+        ],
+        "status": "Completed",
+        "image": "https://crowdevelopment.s3.amazonaws.com/project_demo.gif",
+        "createdAt": "2023-09-04T19:20:32.411Z"
+    },
+    {
+        "id": 72,
+        "name": "WGUPS Routing Program",
+        "description": "Python application to optimize delivery routes for Western Governors University Parcel Service (WGUPS). Ensures 40 packages are delivered under 140 miles using self-adjusting algorithms, non-linear data structures, and hashing techniques.",
+        "url": "https://github.com/EricJamesCrow/UPS-Routing-Program-University-Project",
+        "type": "Personal",
+        "tech": [
+            "Python"
+        ],
+        "status": "Completed",
+        "image": "https://crowdevelopment.s3.amazonaws.com/wgups_project_demo.gif",
+        "createdAt": "2023-09-04T19:17:56.871Z"
+    },
+    {
+        "id": 67,
+        "name": "E-Phys Analyzer",
+        "description": "Powerful data analysis and visualization tool for Clampfit data. Developed with gratitude to the TE Brown Lab and Washington State University.",
+        "url": "https://github.com/EricJamesCrow/E-PhysAnalyzer",
+        "type": "Work",
+        "tech": [
+            "Python",
+            "QT"
+        ],
+        "status": "Completed",
+        "image": "https://crowdevelopment.s3.amazonaws.com/ephysFull.webp",
+        "createdAt": "2023-09-03T22:57:07.905Z"
+    },
+    {
+        "id": 68,
+        "name": "ProteoMutics",
+        "description": "A bioinformatics program that plots patterns between mutations and nucleosomes.",
+        "url": "https://github.com/EricJamesCrow/ProteoMutics",
+        "type": "Work",
+        "tech": [
+            "React",
+            "Redux",
+            "Electron"
+        ],
+        "status": "In-progress",
+        "image": "https://crowdevelopment.s3.amazonaws.com/ProteoMuticsScreenshot.webp",
+        "createdAt": "2023-09-03T22:58:32.638Z"
+    },
+    {
+        "id": 74,
+        "name": "CrowDevelopment",
+        "description": "Portfolio website created with NextJS, TailwindCSS, Next-Auth, and Prisma. Deployed with Vercel using a Postgres database.",
+        "url": "https://github.com/EricJamesCrow/portfolio-site",
+        "type": "Personal",
+        "tech": [
+            "NextJS",
+            "Prisma",
+            "TailwindCSS",
+            "TypeScript"
+        ],
+        "status": "In-progress",
+        "image": "https://crowdevelopment.s3.amazonaws.com/CrowDevelopmentScreenshot.webp",
+        "createdAt": "2023-09-04T19:39:22.564Z"
+    },
+    {
+        "id": 70,
+        "name": "Class Roster",
+        "description": "A C++ application managing student rosters, demonstrating object-oriented programming and memory management.",
+        "url": "https://github.com/EricJamesCrow/Class-Roster-University-Project",
+        "type": "Personal",
+        "tech": [
+            "C++"
+        ],
+        "status": "Completed",
+        "image": "https://crowdevelopment.s3.amazonaws.com/classRosterDemo.gif",
+        "createdAt": "2023-09-04T19:11:13.247Z"
+    }
+]
