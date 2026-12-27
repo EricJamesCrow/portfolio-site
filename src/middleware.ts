@@ -8,7 +8,7 @@ export default withAuth(
         return NextResponse.rewrite(new URL("/login?message=You are not authorized to access this page", req.url))
 
         // Only an admin may add or change projects, or upload files.
-        if(req.nextUrl.pathname.startsWith('/api') && req.method!=="GET" && req.nextauth.token?.role!=="ADMIN")
+        if(req.nextUrl.pathname.startsWith('/api') && !["GET", "HEAD"].includes(req.method) && req.nextauth.token?.role!=="ADMIN")
         return NextResponse.json({ error: "Not authorized" }, { status: 403 })
         
     },

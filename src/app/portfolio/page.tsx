@@ -17,11 +17,14 @@ export const metadata: Metadata = {
 // Rebuild the page from the database at most once an hour.
 export const revalidate = 3600;
 
-// Reads the database directly. If it can't be reached (during a build, for
-// example), use the saved copy of the list so the page still has its projects.
+// Reads the database directly. If that fails during a build, use the saved copy
+// of the list so the page still has its projects. If it fails later, throw:
+// Next.js then keeps showing the last good page and tries again.
 async function getProjects(): Promise<Project[]> {
     try {
         const rows = await prisma.project.findMany();
+        if (rows.length === 0) throw new Error('The project table is empty.');
+
         const staticProjectMap = new Map<number, Project>(staticProjects.map(project => [project.id, project]));
 
         return rows.map(row => staticProjectMap.get(row.id) || {
@@ -32,6 +35,8 @@ async function getProjects(): Promise<Project[]> {
             updatedAt: row.updatedAt.toISOString(),
         });
     } catch (error) {
+        if (process.env.NEXT_PHASE !== 'phase-production-build') throw error;
+
         console.error('Could not read projects from the database, using the saved list:', error);
         return [...savedProjects, ...staticProjects];
     }
